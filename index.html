@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المهندسة ليان بعيرات | Layan Buirat — Full Stack & AI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #f9f5ec;
+      --bg-card: #fffdf8;
+      --bg-alt: #f2ebdc;
+      --text: #2a241b;
+      --text-muted: #6e6353;
+      --gold: #b88b2e;
+      --gold-light: #d6b15c;
+      --gold-soft: rgba(184, 139, 46, 0.12);
+      --green: #146c3a;
+      --green-light: #1e9e56;
+      --green-soft: rgba(20, 108, 58, 0.1);
+      --border: rgba(184, 139, 46, 0.28);
+      --shadow: 0 14px 36px rgba(42, 36, 27, 0.08);
+      --radius: 20px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121512;
+      --bg-card: #1a1f1b;
+      --bg-alt: #212722;
+      --text: #f3ede0;
+      --text-muted: #b4aa97;
+      --gold: #d8af54;
+      --gold-light: #f0cf7d;
+      --gold-soft: rgba(216, 175, 84, 0.15);
+      --green: #22b262;
+      --green-light: #35d07a;
+      --green-soft: rgba(34, 178, 98, 0.14);
+      --border: rgba(216, 175, 84, 0.25);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--gold-soft) 0%, transparent 32%),
+        radial-gradient(circle at 88% 85%, var(--green-soft) 0%, transparent 35%);
+    }
+
+    html[lang="en"] body { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px; margin: 0 auto; padding: 0.75rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .brand-mini {
+      display: flex; align-items: center; gap: 0.55rem;
+      text-decoration: none; color: var(--green); font-weight: 800; letter-spacing: 0.5px;
+    }
+    .brand-mini i { color: var(--gold); }
+    .controls { display: flex; align-items: center; gap: 0.5rem; }
+    .ctrl-btn {
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+      padding: 0.45rem 0.9rem; border-radius: 999px; cursor: pointer; font-weight: 700;
+      font-family: inherit; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: all 0.25s ease;
+    }
+    .ctrl-btn:hover { border-color: var(--gold); transform: translateY(-1px); box-shadow: 0 6px 16px var(--gold-soft); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+    /* Hero */
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 2.2rem;
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; width: 120px; height: 120px;
+      border: 1.5px solid var(--gold); opacity: 0.35; pointer-events: none;
+    }
+    .hero::before { top: 14px; right: 14px; border-left: none; border-bottom: none; border-top-right-radius: 18px; }
+    .hero::after { bottom: 14px; left: 14px; border-right: none; border-top: none; border-bottom-left-radius: 18px; }
+
+    .avatar-ring {
+      width: 158px; height: 158px; margin: 0 auto 1.25rem;
+      border-radius: 50%; padding: 5px;
+      background: linear-gradient(135deg, var(--gold), var(--green-light), var(--gold-light));
+      box-shadow: 0 12px 30px var(--gold-soft);
+    }
+    .avatar-ring img {
+      width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+      border: 4px solid var(--bg-card); background: var(--bg-alt); display: block;
+    }
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.8vw, 2.45rem);
+      color: var(--gold); font-weight: 800; margin-bottom: 0.25rem;
+    }
+    .hero .role {
+      font-size: 1.05rem; font-weight: 700; color: var(--green); margin-bottom: 0.4rem;
+    }
+    .hero .edu-badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.35rem 1rem; border-radius: 999px;
+      background: var(--gold-soft); color: var(--text); font-size: 0.9rem; font-weight: 600;
+      margin-bottom: 1rem; border: 1px solid var(--border);
+    }
+    .hero .summary {
+      max-width: 780px; margin: 0 auto 1.6rem; color: var(--text-muted); font-size: 0.98rem;
+    }
+
+    /* Prompt Banner */
+    .tap-hint {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--green-soft); color: var(--green);
+      border: 1px dashed var(--green); padding: 0.4rem 1.1rem; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 700; margin-bottom: 1.15rem;
+      animation: pulseSoft 2.4s infinite;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* Social Icons Grid */
+    .social-grid {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; margin-bottom: 0.5rem;
+    }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      padding: 0.72rem 1.25rem; border-radius: 14px;
+      text-decoration: none; font-weight: 700; font-size: 0.92rem;
+      border: 1px solid var(--border); background: var(--bg-alt); color: var(--text);
+      transition: all 0.25s ease;
+    }
+    .social-btn i { font-size: 1.18rem; }
+    .social-btn.whatsapp:hover { background: #1e9e56; color: #fff; border-color: #1e9e56; transform: translateY(-3px); }
+    .social-btn.email:hover { background: var(--gold); color: #fff; border-color: var(--gold); transform: translateY(-3px); }
+    .social-btn.instagram:hover { background: linear-gradient(135deg,#f58529,#dd2a7b,#8134af); color: #fff; border-color: transparent; transform: translateY(-3px); }
+    .social-btn.linkedin:hover { background: #0a66c2; color: #fff; border-color: #0a66c2; transform: translateY(-3px); }
+    .social-btn.github:hover { background: #24292e; color: #fff; border-color: #24292e; transform: translateY(-3px); }
+
+    /* VERTIXL Spotlight */
+    .vertixl-card {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-alt) 100%);
+      border: 2px solid var(--gold);
+      border-radius: 26px;
+      padding: 2rem;
+      display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; align-items: center;
+      box-shadow: var(--shadow); margin-bottom: 2.5rem;
+    }
+    .vertixl-logo-link {
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      text-decoration: none; color: var(--green); font-weight: 800; font-size: 0.85rem;
+      padding: 1rem 1.2rem; border-radius: 20px; background: var(--bg-card);
+      border: 1.5px dashed var(--green); transition: all 0.3s ease;
+    }
+    .vertixl-logo-link:hover { transform: scale(1.04); box-shadow: 0 12px 26px var(--green-soft); border-style: solid; }
+    .vertixl-info h2 { color: var(--green); font-size: 1.5rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .vertixl-tagline { color: var(--gold); font-weight: 700; margin-bottom: 0.65rem; }
+    .vertixl-info p { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 1rem; }
+    .vertixl-features { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem; }
+    .chip {
+      padding: 0.28rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      background: var(--green-soft); color: var(--green); border: 1px solid rgba(20,108,58,0.18);
+    }
+    .chip.gold { background: var(--gold-soft); color: var(--gold); border-color: var(--border); }
+
+    /* Sections */
+    .section-title {
+      display: flex; align-items: center; gap: 0.65rem;
+      font-size: 1.45rem; font-weight: 800; color: var(--gold);
+      margin: 2.5rem 0 1.2rem;
+    }
+    .section-title i { color: var(--green); }
+    .section-title::after {
+      content: ""; flex: 1; height: 1px; background: linear-gradient(to left, var(--gold), transparent);
+      opacity: 0.5;
+    }
+
+    /* Timeline / Experience */
+    .timeline { display: grid; gap: 1rem; }
+    .exp-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.35rem 1.5rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+      border-inline-start: 4px solid var(--gold);
+    }
+    .exp-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.35rem; }
+    .exp-head h3 { font-size: 1.08rem; font-weight: 800; color: var(--text); }
+    .exp-date { font-size: 0.82rem; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 0.2rem 0.7rem; border-radius: 999px; }
+    .exp-org { font-weight: 700; color: var(--gold); font-size: 0.92rem; margin-bottom: 0.5rem; }
+    .exp-card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 0.6rem; }
+
+    /* Filter Tabs */
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .filter-btn {
+      padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text); font-weight: 700; font-size: 0.85rem;
+      cursor: pointer; font-family: inherit; transition: all 0.2s ease;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--green); color: #fff; border-color: var(--green); }
+
+    /* Projects Grid */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 1.15rem; }
+    .proj-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.35rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .proj-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--gold); }
+    .proj-cat { font-size: 0.76rem; font-weight: 800; color: var(--green); text-transform: uppercase; margin-bottom: 0.35rem; }
+    .proj-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 0.45rem; color: var(--text); }
+    .proj-card p { font-size: 0.89rem; color: var(--text-muted); margin-bottom: 0.8rem; }
+    .tech-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
+    .tech-tag {
+      font-size: 0.74rem; padding: 0.18rem 0.55rem; border-radius: 6px;
+      background: var(--bg-alt); color: var(--text); border: 1px solid var(--border); font-weight: 600;
+    }
+    .proj-links { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: auto; }
+    .btn-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.45rem 0.9rem; border-radius: 10px; text-decoration: none;
+      font-size: 0.82rem; font-weight: 700; transition: all 0.2s ease;
+    }
+    .btn-live { background: var(--green); color: #fff; }
+    .btn-live:hover { background: var(--green-light); }
+    .btn-code { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border); }
+    .btn-code:hover { background: var(--gold); color: #fff; }
+
+    /* Certs */
+    .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .cert-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem;
+    }
+    .cert-card h3 { font-size: 0.98rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .cert-card .issuer { color: var(--gold); font-size: 0.86rem; font-weight: 700; margin-bottom: 0.65rem; }
+
+    footer {
+      text-align: center; padding: 2rem 1rem 1rem; margin-top: 2.5rem;
+      border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem;
+    }
+    footer strong { color: var(--gold); }
+
+    @media (max-width: 720px) {
+      .vertixl-card { grid-template-columns: 1fr; text-align: center; }
+      .vertixl-features { justify-content: center; }
+      .hero { padding: 2.2rem 1rem 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-mini">
+        <i class="fa-solid fa-gem"></i>
+        <span>LAYAN BUIRAT | VERTIXL</span>
+      </a>
+      <div class="controls">
+        <button class="ctrl-btn" id="langToggle" aria-label="Toggle Language">
+          <i class="fa-solid fa-globe"></i> <span id="langLabel">EN</span>
+        </button>
+        <button class="ctrl-btn" id="themeToggle" aria-label="Toggle Dark Mode">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="avatar-ring">
+        <!-- استبدلي الرابط profile.jpg بصورتك الشخصية بعد رفعها بنفس المجلد على GitHub -->
+        <img src="profile.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Layan+Buirat&background=146c3a&color=f9f5ec&size=300&bold=true'" alt="Layan Buirat" />
+      </div>
+      <h1 data-i18n="name">المهندسة ليان بعيرات</h1>
+      <div class="role" data-i18n="role">مطورة Full Stack ومهندسة ذكاء اصطناعي (.NET / C# / PHP / AI)</div>
+      <div class="edu-badge">
+        <i class="fa-solid fa-graduation-cap" style="color:var(--gold)"></i>
+        <span data-i18n="edu">هندسة حاسوب (تخصص ذكاء اصطناعي) — جامعة بيرزيت (2021–2026)</span>
+      </div>
+      <p class="summary" data-i18n="summary">
+        خريجة هندسة حاسوب متخصصة في الذكاء الاصطناعي ومطورة Full Stack بخبرة قوية في بناء الأنظمة المتكاملة باستخدام .NET (C#/ASP.NET Core) و Laravel (PHP) و Node.js و React. أسعى لتقديم حلول ذكية ومتكاملة تبسّط إدارة الأعمال وترفع كفاءتها.
+      </p>
+
+      <div class="tap-hint">
+        <i class="fa-solid fa-hand-pointer"></i>
+        <span data-i18n="tap_hint">اضغط على أي أيقونة بالأسفل للتواصل المباشر أو زيارة الحساب</span>
+      </div>
+
+      <div class="social-grid">
+        <a href="https://wa.me/972598214350" target="_blank" rel="noopener" class="social-btn whatsapp">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span data-i18n="btn_wa">واتساب مباشر</span>
+        </a>
+        <a href="mailto:vertixlai@gmail.com" class="social-btn email">
+          <i class="fa-solid fa-envelope"></i>
+          <span>vertixlai@gmail.com</span>
+        </a>
+        <a href="https://www.instagram.com/vertixl_?cnvx=MTI2MmFsc2lnZHl6NQ==" target="_blank" rel="noopener" class="social-btn instagram">
+          <i class="fa-brands fa-instagram"></i>
+          <span>@vertixl_</span>
+        </a>
+        <a href="https://www.linkedin.com/in/layan-buirat-50a186274" target="_blank" rel="noopener" class="social-btn linkedin">
+          <i class="fa-brands fa-linkedin"></i>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://github.com/layanbuirat" target="_blank" rel="noopener" class="social-btn github">
+          <i class="fa-brands fa-github"></i>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- VERTIXL BRAND SPOTLIGHT -->
+    <section class="vertixl-card">
+      <a href="https://web-malky-mawad-albona.onrender.com" target="_blank" rel="noopener" class="vertixl-logo-link" title="Open VERTIXL">
+        <!-- شعار SVG مستوحى من كرت VERTIXL -->
+        <svg width="96" height="96" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="68" r="36" stroke="#146c3a" stroke-width="4" fill="rgba(20,108,58,0.08)"/>
+          <ellipse cx="60" cy="68" rx="18" ry="36" stroke="#1e9e56" stroke-width="2.5"/>
+          <path d="M24 68H96M30 50H90M30 86H90" stroke="#1e9e56" stroke-width="2.5"/>
+          <path d="M60 12C48 12 39 21 39 32C39 47 60 66 60 66C60 66 81 47 81 32C81 21 72 12 60 12Z" fill="#146c3a"/>
+          <circle cx="60" cy="32" r="8" fill="#f9f5ec"/>
+          <path d="M22 80C45 64 78 52 104 34" stroke="#b88b2e" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M92 31L107 28L98 42L95 36L92 31Z" fill="#b88b2e"/>
+        </svg>
+        <span style="font-size:1.25rem;letter-spacing:1.5px;">VERTIXL</span>
+        <span style="font-size:0.75rem;color:var(--gold);" data-i18n="click_logo">اضغط على اللوجو للفتح</span>
+      </a>
+      <div class="vertixl-info">
+        <h2>VERTIXL</h2>
+        <div class="vertixl-tagline" data-i18n="vertixl_tag">حلول ذكية.. إدارة متكاملة</div>
+        <p data-i18n="vertixl_desc">
+          نظام متكامل لإدارة قسم المحاسبة وربطه مباشرة مع المندوبين في الشركة، يشمل إدارة المخزون، الزيارات اليومية، المبيعات والمرتجعات والمشتريات، مع ربط الزبائن بشكل سلس وسهل، بالإضافة إلى إدارة التسويق وإنشاء الإعلانات باستخدام الذكاء الاصطناعي — تم تطبيقه فعلياً على أرض الواقع في فلسطين.
+        </p>
+        <div class="vertixl-features">
+          <span class="chip" data-i18n="vf1">محاسبة ومندوبين</span>
+          <span class="chip" data-i18n="vf2">مخزون وزيارات يومية</span>
+          <span class="chip" data-i18n="vf3">مبيعات ومرتجعات ومشتريات</span>
+          <span class="chip gold" data-i18n="vf4">تسويق وإعلانات AI</span>
+          <span class="chip gold" data-i18n="vf5">مطبّق في فلسطين</span>
+        </div>
+        <a href="https://web-malky-mawad-albona.onrender.com" target="_blank" rel="noopener" class="btn-link btn-live">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          <span data-i18n="visit_vertixl">افتح موقع VERTIXL مباشرة</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & TRAINING -->
+    <h2 class="section-title"><i class="fa-solid fa-briefcase"></i><span data-i18n="sec_exp">الخبرات والتدريب</span></h2>
+    <section class="timeline" id="expList"></section>
+
+    <!-- PROJECTS -->
+    <h2 class="section-title"><i class="fa-solid fa-layer-group"></i><span data-i18n="sec_proj">المشاريع والأعمال</span></h2>
+    <div class="filters" id="filterBar"></div>
+    <section class="projects-grid" id="projectsGrid"></section>
+
+    <!-- CERTIFICATIONS -->
+    <h2 class="section-title"><i class="fa-solid fa-certificate"></i><span data-i18n="sec_certs">الشهادات المعتمدة</span></h2>
+    <section class="certs-grid" id="certsGrid"></section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 <strong>المهندسة ليان بعيرات | VERTIXL</strong> — <span data-i18n="footer_loc">كفر مالك - رام الله، فلسطين</span></p>
+  </footer>
+
+  <script>
+    const i18n = {
+      ar: {
+        name: "المهندسة ليان بعيرات",
+        role: "مطورة Full Stack ومهندسة ذكاء اصطناعي (.NET / C# / PHP / AI)",
+        edu: "هندسة حاسوب (تخصص ذكاء اصطناعي) — جامعة بيرزيت (2021–2026)",
+        summary: "خريجة هندسة حاسوب متخصصة في الذكاء الاصطناعي ومطورة Full Stack بخبرة قوية في بناء الأنظمة المتكاملة باستخدام .NET (C#/ASP.NET Core) و Laravel (PHP) و Node.js و React. أسعى لتقديم حلول ذكية ومتكاملة تبسّط إدارة الأعمال وترفع كفاءتها.",
+        tap_hint: "اضغط على أي أيقونة بالأسفل للتواصل المباشر أو زيارة الحساب",
+        btn_wa: "واتساب مباشر",
+        click_logo: "اضغط على اللوجو للفتح ↗",
+        vertixl_tag: "حلول ذكية.. إدارة متكاملة",
+        vertixl_desc: "نظام متكامل لإدارة قسم المحاسبة وربطه مباشرة مع المندوبين في الشركة، يشمل إدارة المخزون، الزيارات اليومية، المبيعات والمرتجعات والمشتريات، مع ربط الزبائن بشكل سلس وسهل، بالإضافة إلى إدارة التسويق وإنشاء الإعلانات باستخدام الذكاء الاصطناعي — تم تطبيقه فعلياً على أرض الواقع في فلسطين.",
+        vf1: "محاسبة ومندوبين",
+        vf2: "مخزون وزيارات يومية",
+        vf3: "مبيعات ومرتجعات ومشتريات",
+        vf4: "تسويق وإعلانات AI",
+        vf5: "مطبّق في فلسطين",
+        visit_vertixl: "افتح موقع VERTIXL مباشرة",
+        sec_exp: "الخبرات والتدريب",
+        sec_proj: "المشاريع والأعمال",
+        sec_certs: "الشهادات المعتمدة",
+        footer_loc: "كفر مالك - رام الله، فلسطين",
+        live: "معاينة مباشرة",
+        code: "كود GitHub",
+        verify: "التحقق من الشهادة",
+        all: "الكل"
+      },
+      en: {
+        name: "Eng. Layan Buirat",
+        role: "Full Stack Developer & AI Engineer (.NET / C# / PHP / AI)",
+        edu: "B.Sc. Computer Engineering (AI Specialization) — Birzeit University (2021–2026)",
+        summary: "Computer Engineering graduate (AI Specialization) and Full Stack Developer experienced in building scalable systems using .NET (C#/ASP.NET Core), Laravel (PHP), Node.js, and React. Focused on delivering smart, integrated solutions that simplify and elevate business operations.",
+        tap_hint: "Tap any icon below to connect directly or open my profile",
+        btn_wa: "Direct WhatsApp",
+        click_logo: "Click logo to open ↗",
+        vertixl_tag: "Smart Solutions.. Integrated Management",
+        vertixl_desc: "An integrated system for managing the accounting department connected seamlessly with field sales representatives, covering inventory, daily visits, sales, returns, purchases, smooth customer linking, and AI-powered marketing & ad generation — actively deployed in Palestine.",
+        vf1: "Accounting & Sales Reps",
+        vf2: "Inventory & Daily Visits",
+        vf3: "Sales, Returns & Purchases",
+        vf4: "AI Marketing & Ads",
+        vf5: "Deployed in Palestine",
+        visit_vertixl: "Open VERTIXL Website",
+        sec_exp: "Experience & Training",
+        sec_proj: "Projects & Portfolio",
+        sec_certs: "Certifications",
+        footer_loc: "Kafr Malik - Ramallah, Palestine",
+        live: "Live Demo",
+        code: "GitHub Code",
+        verify: "View Certificate",
+        all: "All"
+      }
+    };
+
+    const experiences = [
+      {
+        title_ar: "مهندسة تطوير برمجيات (Software Development Engineer)",
+        title_en: "Software Development Engineer",
+        org: "ProGineer Technologies — Ramallah",
+        date: "May 2026 – Sep 2026",
+        desc_ar: "بناء وصيانة تطبيقات ويب للمؤسسات باستخدام Laravel (PHP) و JavaScript مع دمج قدرات الذكاء الاصطناعي وتصميم واجهات RESTful APIs.",
+        desc_en: "Build and maintain enterprise web apps using Laravel (PHP) and modern JS, integrating AI capabilities and designing RESTful APIs.",
+        live: "https://whatsflow2-19qd.onrender.com/"
+      },
+      {
+        title_ar: "مطورة Full-Stack وقائدة التسويق (Routex)",
+        title_en: "Full-Stack Developer & Marketing Lead (Routex)",
+        org: "Routex Project — Birzeit University",
+        date: "2025 – Present",
+        desc_ar: "منصة ذكية تسمح للمندوب بإدارة يومه عبر خطط تتم عن طريق الذكاء الاصطناعي، وتم تأهيله من ضمن المراكز الأولى من قبل جامعة بيرزيت بفعالية Impact Forward 2026.",
+        desc_en: "An AI-powered platform enabling representatives to plan and manage their workday via AI-generated schedules. Qualified among the top ranks by Birzeit University at Impact Forward 2026."
+      },
+      {
+        title_ar: "تدريب تطوير الذكاء الاصطناعي (AI Development Internship)",
+        title_en: "AI Development Internship",
+        org: "ASAL Technologies — Rawabi",
+        date: "Jun 2025 – Sep 2025",
+        desc_ar: "تطوير خطوط معالجة البيانات ETL باستخدام خدمات Azure AI وأتمتة استخراج المستندات مما رفع الكفاءة بنسبة 40%.",
+        desc_en: "Developed ETL pipelines using Azure AI services and automated document workflows, boosting data extraction efficiency by 40%.",
+        code: "https://github.com/layanbuirat/academic-assistant-ai"
+      },
+      {
+        title_ar: "تدريب تطوير Full-Stack",
+        title_en: "Full-Stack Development Internship",
+        org: "GridAPP — Ramallah",
+        date: "Mar 2025 – Jul 2025",
+        desc_ar: "تطوير منصة تجارة إلكترونية متكاملة باستخدام Node.js و Express و JWT من تصميم قاعدة البيانات حتى الواجهة المتجاوبة.",
+        desc_en: "Engineered a full-stack e-commerce platform from database schema to responsive UI using Node.js, Express, and JWT.",
+        live: "https://layanbuirat.github.io/fullstack-ecommerce-product-management-app/"
+      },
+      {
+        title_ar: "تدريب Backend مع الذكاء الاصطناعي",
+        title_en: "Backend with AI Training",
+        org: "FLYRANK Company — Remote",
+        date: "Jan 2026 – Present",
+        desc_ar: "تدريب متقدم يركز على بناء APIs قابلة للتوسع وخدمات مصغرة (Microservices) مدمجة مع خدمات الذكاء الاصطناعي.",
+        desc_en: "Advanced training focused on scalable APIs, microservices, cloud deployment, and AI integration."
+      },
+      {
+        title_ar: "تدريب تطوير Full-Stack",
+        title_en: "Full-Stack Development Training",
+        org: "Knowledge Academy — Online",
+        date: "Jul 2024 – Feb 2026",
+        desc_ar: "تحليل الأنظمة وتصميم قواعد بيانات علائقية متقدمة وتطبيق أفضل ممارسات دورة حياة البرمجيات (SDLC).",
+        desc_en: "Comprehensive training in system analysis, relational database design, and SDLC best practices."
+      }
+    ];
+
+    const projects = [
+      {
+        cat: "Full-Stack",
+        title_ar: "VERTIXL — إدارة المحاسبة والمندوبين والمبيعات بالذكاء الاصطناعي",
+        title_en: "VERTIXL — AI Accounting, Sales Reps & ERP",
+        desc_ar: "إدارة قسم المحاسبة وربطه بالمندوبين، المخزون، الزيارات اليومية، المبيعات والمرتجعات والمشتريات، ربط الزبائن، والتسويق وإنشاء الإعلانات بالذكاء الاصطناعي (مطبّق في فلسطين).",
+        desc_en: "Accounting & sales reps sync, inventory, daily visits, sales/returns/purchases, customer linking, and AI ad generation (deployed in Palestine).",
+        tech: ["Full-Stack", "AI Ads", "ERP", "Accounting"],
+        live: "https://web-malky-mawad-albona.onrender.com"
+      },
+      {
+        cat: "Full-Stack",
+        title_ar: "Routex — تخطيط يوم المندوب بالذكاء الاصطناعي",
+        title_en: "Routex — AI Daily Route & Workday Planner",
+        desc_ar: "يتيح للمندوب إدارة يومه بخطط ذكية عبر الذكاء الاصطناعي. تم تأهيله من ضمن المراكز الأولى من قبل جامعة بيرزيت بفعالية Impact Forward 2026.",
+        desc_en: "Helps reps manage their day with AI-generated plans. Qualified among top ranks at Birzeit University's Impact Forward 2026.",
+        tech: ["Laravel", "PHP", "MySQL", "AI Planning"]
+      },
+      {
+        cat: "Full-Stack",
+        title_ar: "GridAPP — متجر إلكتروني متكامل",
+        title_en: "GridAPP Full-Stack E-Commerce",
+        desc_ar: "منصة تجارة إلكترونية كاملة مع CRUD للمنتجات والمستخدمين والطلبات وتوثيق JWT.",
+        desc_en: "Complete e-commerce platform with full CRUD, JWT authentication, and payment simulation.",
+        tech: ["Node.js", "Express", "JWT", "JS"],
+        live: "https://gridapp-ecommerce.onrender.com",
+        code: "https://github.com/layanbuirat/GridAPP-Internship"
+      },
+      {
+        cat: "Full-Stack",
+        title_ar: "KASHOP MVC E-Commerce",
+        title_en: "KASHOP MVC E-Commerce (Laravel/PHP)",
+        desc_ar: "نظام تجارة إلكترونية مبني بـ Repository Pattern و N-Tier Architecture و Bootstrap 5.",
+        desc_en: "Full-stack e-commerce built with Repository Pattern, N-Tier Architecture, and Bootstrap 5.",
+        tech: ["Laravel", "PHP", "MySQL", "MVC"],
+        code: "https://github.com/layanbuirat/KASHOP-MVC-E-Commerce"
+      },
+      {
+        cat: ".NET",
+        title_ar: "ASP.NET Core E-Commerce Web API",
+        title_en: "ASP.NET Core E-Commerce Web API",
+        desc_ar: "باك إند متكامل للمنتجات والطلبات والدفع مع DTOs و Repository Pattern و JWT.",
+        desc_en: "Scalable RESTful e-commerce backend with EF Core, DTOs, Repository Pattern, and JWT.",
+        tech: ["ASP.NET Core", "C#", "EF Core", "SQL Server"],
+        code: "https://github.com/layanbuirat/E-commerce-Project-BackEnd-Web-API-ASP.net-core"
+      },
+      {
+        cat: ".NET",
+        title_ar: "Food Delivery API — ASP.NET Core",
+        title_en: "Food Delivery API – ASP.NET Core",
+        desc_ar: "واجهة برمجية لتتبع الطلبات وإدارة المطاعم والمستخدمين بصلاحيات مبنية على الأدوار.",
+        desc_en: "RESTful API with JWT, role-based access, order tracking, and restaurant CRUD.",
+        tech: ["ASP.NET Core", "C#", "SQL Server", "JWT"],
+        code: "https://github.com/layanbuirat/food-delivery-ApI-ASP.NET"
+      },
+      {
+        cat: ".NET",
+        title_ar: "E-Commerce Web API — ASP.NET Core 9",
+        title_en: "E-Commerce Web API – ASP.NET Core 9",
+        desc_ar: "تطبيق متجر إلكتروني خلفي متكامل باستخدام أحدث إصدار ASP.NET Core 9.",
+        desc_en: "Full e-commerce backend with products, cart, checkout, and auth using ASP.NET Core 9.",
+        tech: ["ASP.NET Core 9", "C#", "SQL Server"],
+        code: "https://github.com/layanbuirat/E-Commerce-application-built-with-ASP.NET-Web-API"
+      },
+      {
+        cat: ".NET",
+        title_ar: "Department & Employee Management API",
+        title_en: "Department & Employee Management API",
+        desc_ar: "إدارة الأقسام والموظفين مع عمليات CRUD كاملة و DTO pattern وصلاحيات وصول.",
+        desc_en: "CRUD operations, DTO pattern, EF Core, and role-based access control.",
+        tech: ["ASP.NET Core", "C#", "EF Core"],
+        code: "https://github.com/layanbuirat/DeptEmpManager-API"
+      },
+      {
+        cat: "React",
+        title_ar: "React Single Page Application (SPA)",
+        title_en: "React Single Page Application (SPA)",
+        desc_ar: "تطبيق صفحة واحدة حديث باستخدام React Router وتصميم متجاوب.",
+        desc_en: "Modern responsive SPA built with React and React Router.",
+        tech: ["React", "React Router", "CSS3"],
+        live: "https://single-page-application-spa-using-react-3vht.onrender.com",
+        code: "https://github.com/layanbuirat/Single-Page-Application-SPA-using-React-Router"
+      },
+      {
+        cat: "React",
+        title_ar: "متجر مجوهرات — واجهة React",
+        title_en: "Jewelry E-Commerce UI (React)",
+        desc_ar: "واجهة متجر مجوهرات أنيقة ومتجاوبة مبنية بـ React.",
+        desc_en: "Elegant responsive jewelry storefront UI built with React.",
+        tech: ["React", "UI/UX", "Responsive"],
+        live: "https://layanbuirat.github.io/JewelleryShop/",
+        code: "https://github.com/layanbuirat/JewelleryShop"
+      },
+      {
+        cat: "React",
+        title_ar: "إدارة المنتجات مع API (React)",
+        title_en: "Product Management with API (React)",
+        desc_ar: "تطبيق لإدارة المنتجات وربطها مع API مباشر.",
+        desc_en: "Dynamic product management interface connected to REST APIs.",
+        tech: ["React", "REST API", "JS"],
+        live: "https://get-product-api-with-react.onrender.com",
+        code: "https://github.com/layanbuirat/get-product-API-with-React"
+      },
+      {
+        cat: "AI & ML",
+        title_ar: "MealLense — مشروع التخرج (90/100)",
+        title_en: "MealLense – Graduation Project (90/100)",
+        desc_ar: "نظام للتعرف على الوجبات بالذكاء الاصطناعي (61,906 صورة بدقة 93.4%) مع تطبيق وموقع ولوحة تحكم ثنائية اللغة.",
+        desc_en: "AI meal recognition ecosystem trained on 61,906 images (93.4% precision) with Firestore and bilingual dashboard.",
+        tech: ["Azure AI", "Flutter", "Firebase", "Web"],
+        code: "https://github.com/layanbuirat/MealLense-Graduation-Project"
+      },
+      {
+        cat: "AI & ML",
+        title_ar: "Azure Document Intelligence ETL Pipeline",
+        title_en: "Azure Document Intelligence ETL Pipeline",
+        desc_ar: "خط معالجة وأتمتة لاستخراج وتنظيم البيانات من المستندات باستخدام Azure AI.",
+        desc_en: "Automated document extraction and structuring ETL pipeline built with Azure AI.",
+        tech: ["Azure AI", "Python", "ETL"],
+        code: "https://github.com/layanbuirat/Azure-Document-Intelligence-Azure-AI-Language-OpenAI-Processing-Workflow"
+      },
+      {
+        cat: "AI & ML",
+        title_ar: "نظام إجابة الأسئلة العربية (NLP & LLM)",
+        title_en: "Arabic Question Answering System (NLP & LLM)",
+        desc_ar: "نظام متقدم يعتمد على نموذج AraElectra مع دعم البحث المباشر عبر الويب.",
+        desc_en: "Fine-tuned AraElectra QA system with Pandas/NumPy ETL and DuckDuckGo web retrieval.",
+        tech: ["Python", "Hugging Face", "Gradio", "LLM"],
+        code: "https://github.com/layanbuirat/Arabic-Question-Answering-based-on-LLM"
+      },
+      {
+        cat: "AI & ML",
+        title_ar: "CharityML — تعلّم آلي مُشرف",
+        title_en: "CharityML – Supervised Learning",
+        desc_ar: "التنبؤ بالدخل فوق 50 ألف دولار باستخدام Gradient Boosting بدقة 86%.",
+        desc_en: "Income prediction model using Gradient Boosting (86% accuracy, AUC 0.917).",
+        tech: ["Python", "Scikit-learn", "ML"],
+        code: "https://github.com/layanbuirat/CharityML-Project"
+      },
+      {
+        cat: "AI & ML",
+        title_ar: "تجزئة العملاء (Customer Segmentation)",
+        title_en: "Customer Segmentation – Unsupervised Learning",
+        desc_ar: "تحليل أكثر من مليون سجل عميل باستخدام PCA و K-Means clustering.",
+        desc_en: "Analyzed 1M+ customer demographics using PCA and K-Means clustering.",
+        tech: ["Python", "PCA", "K-Means"],
+        code: "https://github.com/layanbuirat/Identify-customer-segmentation-"
+      },
+      {
+        cat: "AI & ML",
+        title_ar: "مصنف صور الزهور (Transfer Learning)",
+        title_en: "Flower Image Classifier – Transfer Learning",
+        desc_ar: "تدريب نموذج MobileNet V3 على 102 نوع زهور بدقة اختبار 82%.",
+        desc_en: "Fine-tuned MobileNet V3 on 102 flower species achieving 82% test accuracy.",
+        tech: ["TensorFlow", "MobileNet V3", "Deep Learning"],
+        code: "https://github.com/layanbuirat/Image-classification-with-TensorFlow"
+      },
+      {
+        cat: "Backend & SQL",
+        title_ar: "Spring Boot RESTful API & JPA",
+        title_en: "Spring Boot RESTful API & JPA",
+        desc_ar: "واجهات برمجية متكاملة للمؤسسات مع ربط MySQL وصلاحيات وصول.",
+        desc_en: "Enterprise-grade REST APIs with Spring Data JPA and role-based authentication.",
+        tech: ["Java", "Spring Boot", "JPA", "MySQL"],
+        code: "https://github.com/layanbuirat/Spring-Boot-Restful-API-JPA"
+      },
+      {
+        cat: "Backend & SQL",
+        title_ar: "تحسين قاعدة بيانات BikeStores SQL",
+        title_en: "BikeStores SQL Database Optimization",
+        desc_ar: "تحسين أداء الاستعلامات بنسبة 60% عبر Stored Procedures و Indexing.",
+        desc_en: "Improved query performance by 60% using stored procedures, JOINs, and indexing.",
+        tech: ["SQL Server", "Indexing", "Optimization"],
+        code: "https://github.com/layanbuirat/SQL-Server-sample-database-called-BikeStores"
+      },
+      {
+        cat: "Backend & SQL",
+        title_ar: "نظام إدارة التأمين (Java/JavaFX)",
+        title_en: "Insurance Management System (Java/JavaFX)",
+        desc_ar: "تطبيق سطح مكتب مع عمليات CRUD كاملة وتقارير تحليلية وقاعدة بيانات MySQL.",
+        desc_en: "Desktop app with normalized MySQL schema, role-based access, and automated reports.",
+        tech: ["Java", "JavaFX", "MySQL"],
+        code: "https://github.com/layanbuirat/Insurance-Management-System-Java-Project"
+      }
+    ];
+
+    const certs = [
+      {
+        title: "Intro to Machine Learning with TensorFlow",
+        issuer: "Udacity & Accenture | Palestine Launchpad with Google Scholar (2026)",
+        link: "https://www.udacity.com/certificate/e/6b5662a6-0060-11f1-8b63-077ddb6a45c5"
+      },
+      {
+        title: "Claude Code 101",
+        issuer: "Anthropic (2026)",
+        link: "https://verify.skilljar.com/c/w4rvf4mqtafk"
+      },
+      {
+        title: "Claude Platform 101",
+        issuer: "Anthropic (2026)",
+        link: "https://verify.skilljar.com/c/qsdwx3op63rn"
+      }
+    ];
+
+    let currentLang = 'ar';
+    let currentFilter = 'All';
+
+    function renderAll() {
+      const t = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langLabel').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+
+      // Experience
+      const expEl = document.getElementById('expList');
+      expEl.innerHTML = experiences.map(e => `
+        <article class="exp-card">
+          <div class="exp-head">
+            <h3>${currentLang === 'ar' ? e.title_ar : e.title_en}</h3>
+            <span class="exp-date">${e.date}</span>
+          </div>
+          <div class="exp-org">${e.org}</div>
+          <p>${currentLang === 'ar' ? e.desc_ar : e.desc_en}</p>
+          <div class="proj-links">
+            ${e.live ? `<a href="${e.live}" target="_blank" rel="noopener" class="btn-link btn-live"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${t.live}</a>` : ''}
+            ${e.code ? `<a href="${e.code}" target="_blank" rel="noopener" class="btn-link btn-code"><i class="fa-brands fa-github"></i> ${t.code}</a>` : ''}
+          </div>
+        </article>
+      `).join('');
+
+      // Filters
+      const cats = ['All', 'Full-Stack', '.NET', 'React', 'AI & ML', 'Backend & SQL'];
+      const fBar = document.getElementById('filterBar');
+      fBar.innerHTML = cats.map(c => `
+        <button class="filter-btn ${currentFilter === c ? 'active' : ''}" data-cat="${c}">
+          ${c === 'All' ? t.all : c}
+        </button>
+      `).join('');
+      fBar.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.cat;
+          renderProjects();
+          fBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      renderProjects();
+
+      // Certs
+      document.getElementById('certsGrid').innerHTML = certs.map(c => `
+        <article class="cert-card">
+          <h3>${c.title}</h3>
+          <div class="issuer">${c.issuer}</div>
+          <a href="${c.link}" target="_blank" rel="noopener" class="btn-link btn-code">
+            <i class="fa-solid fa-shield-halved"></i> ${t.verify}
+          </a>
+        </article>
+      `).join('');
+    }
+
+    function renderProjects() {
+      const t = i18n[currentLang];
+      const list = currentFilter === 'All' ? projects : projects.filter(p => p.cat === currentFilter);
+      document.getElementById('projectsGrid').innerHTML = list.map(p => `
+        <article class="proj-card">
+          <div>
+            <div class="proj-cat">${p.cat}</div>
+            <h3>${currentLang === 'ar' ? p.title_ar : p.title_en}</h3>
+            <p>${currentLang === 'ar' ? p.desc_ar : p.desc_en}</p>
+            <div class="tech-row">${p.tech.map(tk => `<span class="tech-tag">${tk}</span>`).join('')}</div>
+          </div>
+          <div class="proj-links">
+            ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener" class="btn-link btn-live"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${t.live}</a>` : ''}
+            ${p.code ? `<a href="${p.code}" target="_blank" rel="noopener" class="btn-link btn-code"><i class="fa-brands fa-github"></i> ${t.code}</a>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Language toggle
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      renderAll();
+    });
+
+    // Dark mode toggle with persistence
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    const themeIcon = document.getElementById('themeIcon');
+    themeIcon.className = savedTheme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      themeIcon.className = next === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
