@@ -168,20 +168,24 @@
       border: 2px solid var(--gold);
       border-radius: 26px;
       padding: 2rem;
-      display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; align-items: center;
+      display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center;
       box-shadow: var(--shadow); margin-bottom: 2.5rem;
     }
     .vertixl-logo-link {
-      display: flex; flex-direction: column; align-items: center; gap: 0.55rem;
-      text-decoration: none; color: var(--green); font-weight: 800; font-size: 0.85rem;
-      padding: 1rem 1.2rem; border-radius: 20px; background: var(--bg-card);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+      text-decoration: none; color: var(--gold); font-weight: 800; font-size: 0.8rem;
+      padding: 0.6rem; border-radius: 22px; background: #ffffff;
       border: 1.5px dashed var(--green); transition: all 0.3s ease;
+      overflow: hidden;
     }
     .vertixl-logo-link img {
-      width: 118px; height: 118px; object-fit: contain; border-radius: 16px; display: block;
+      width: 215px; height: 215px; object-fit: cover; border-radius: 16px; display: block;
+      transform: scale(1.18);
+      transition: transform 0.3s ease;
     }
-    .vertixl-logo-link:hover { transform: scale(1.04); box-shadow: 0 12px 26px var(--green-soft); border-style: solid; }
-    .vertixl-info h2 { color: var(--green); font-size: 1.5rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .vertixl-logo-link:hover { transform: scale(1.03); box-shadow: 0 12px 28px var(--green-soft); border-style: solid; }
+    .vertixl-logo-link:hover img { transform: scale(1.22); }
+    .vertixl-info h2 { color: var(--green); font-size: 1.55rem; font-weight: 800; margin-bottom: 0.25rem; }
     .vertixl-tagline { color: var(--gold); font-weight: 700; margin-bottom: 0.65rem; }
     .vertixl-info p { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 1rem; }
     .vertixl-features { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem; }
@@ -270,6 +274,8 @@
 
     @media (max-width: 720px) {
       .vertixl-card { grid-template-columns: 1fr; text-align: center; }
+      .vertixl-logo-link { margin: 0 auto; width: fit-content; }
+      .vertixl-logo-link img { width: 190px; height: 190px; }
       .vertixl-features { justify-content: center; }
       .hero { padding: 2.2rem 1rem 1.8rem; }
     }
@@ -300,7 +306,6 @@
     <!-- HERO SECTION -->
     <section class="hero">
       <div class="avatar-ring">
-        <!-- ارفعي صورتك الشخصية في نفس المجلد باسم profile.jpg -->
         <img src="profile.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Layan+Buirat&background=146c3a&color=f9f5ec&size=300&bold=true'" alt="Layan Buirat" />
       </div>
       <h1 data-i18n="name">المهندسة ليان بعيرات</h1>
@@ -344,11 +349,8 @@
 
     <!-- VERTIXL BRAND SPOTLIGHT -->
     <section class="vertixl-card">
-      <!-- ارفعي صورة اللوجو في نفس المجلد باسم vertixl-logo.png -->
       <a href="https://web-malky-mawad-albona.onrender.com" target="_blank" rel="noopener" class="vertixl-logo-link" title="Open VERTIXL">
         <img src="vertixl-logo.png" alt="VERTIXL Logo" />
-        <span style="font-size:1.15rem;letter-spacing:1.5px;">VERTIXL</span>
-        <span style="font-size:0.75rem;color:var(--gold);" data-i18n="click_logo">اضغط على اللوجو للفتح</span>
       </a>
       <div class="vertixl-info">
         <h2>VERTIXL</h2>
@@ -398,7 +400,6 @@
         summary: "خريجة هندسة حاسوب متخصصة في الذكاء الاصطناعي ومطورة Full Stack بخبرة قوية في بناء الأنظمة المتكاملة باستخدام .NET (C#/ASP.NET Core) و Laravel (PHP) و Node.js و React. أسعى لتقديم حلول ذكية ومتكاملة تبسّط إدارة الأعمال وترفع كفاءتها.",
         tap_hint: "اضغط على أي أيقونة بالأسفل للتواصل المباشر أو زيارة الحساب",
         btn_wa: "واتساب مباشر",
-        click_logo: "اضغط على اللوجو للفتح ↗",
         vertixl_tag: "حلول ذكية.. إدارة متكاملة",
         vertixl_desc: "نظام متكامل لإدارة قسم المحاسبة وربطه مباشرة مع المندوبين في الشركة، يشمل إدارة المخزون، الزيارات اليومية، المبيعات والمرتجعات والمشتريات، مع ربط الزبائن بشكل سلس وسهل، بالإضافة إلى إدارة التسويق وإنشاء الإعلانات باستخدام الذكاء الاصطناعي — تم تطبيقه فعلياً على أرض الواقع في فلسطين.",
         vf1: "محاسبة ومندوبين",
@@ -423,7 +424,6 @@
         summary: "Computer Engineering graduate (AI Specialization) and Full Stack Developer experienced in building scalable systems using .NET (C#/ASP.NET Core), Laravel (PHP), Node.js, and React. Focused on delivering smart, integrated solutions that simplify and elevate business operations.",
         tap_hint: "Tap any icon below to connect directly or open my profile",
         btn_wa: "Direct WhatsApp",
-        click_logo: "Click logo to open ↗",
         vertixl_tag: "Smart Solutions.. Integrated Management",
         vertixl_desc: "An integrated system for managing the accounting department connected seamlessly with field sales representatives, covering inventory, daily visits, sales, returns, purchases, smooth customer linking, and AI-powered marketing & ad generation — actively deployed in Palestine.",
         vf1: "Accounting & Sales Reps",
@@ -508,12 +508,13 @@
         live: "https://web-malky-mawad-albona.onrender.com"
       },
       {
-        cat: "Full-Stack",
-        title_ar: "Routex — تخطيط يوم المندوب بالذكاء الاصطناعي",
-        title_en: "Routex — AI Daily Route & Workday Planner",
-        desc_ar: "يتيح للمندوب إدارة يومه بخطط ذكية عبر الذكاء الاصطناعي. تم تأهيله من ضمن المراكز الأولى من قبل جامعة بيرزيت بفعالية Impact Forward 2026.",
-        desc_en: "Helps reps manage their day with AI-generated plans. Qualified among top ranks at Birzeit University's Impact Forward 2026.",
-        tech: ["Laravel", "PHP", "MySQL", "AI Planning"]
+        cat: "AI & ML",
+        title_ar: "MealLense — مشروع التخرج (90/100)",
+        title_en: "MealLense – Graduation Project (90/100)",
+        desc_ar: "نظام للتعرف على الوجبات بالذكاء الاصطناعي (61,906 صورة بدقة 93.4%) مع تطبيق وموقع ولوحة تحكم ثنائية اللغة.",
+        desc_en: "AI meal recognition ecosystem trained on 61,906 images (93.4% precision) with Firestore and bilingual dashboard.",
+        tech: ["Azure AI", "Flutter", "Firebase", "Web"],
+        live: "https://meallense-website-help.onrender.com/"
       },
       {
         cat: "Full-Stack",
@@ -522,8 +523,46 @@
         desc_ar: "منصة تجارة إلكترونية كاملة مع CRUD للمنتجات والمستخدمين والطلبات وتوثيق JWT.",
         desc_en: "Complete e-commerce platform with full CRUD, JWT authentication, and payment simulation.",
         tech: ["Node.js", "Express", "JWT", "JS"],
-        live: "https://gridapp-ecommerce.onrender.com",
-        code: "https://github.com/layanbuirat/GridAPP-Internship"
+        live: "https://layanbuirat.github.io/fullstack-ecommerce-product-management-app/",
+        code: "https://github.com/layanbuirat/Wafa-a-Home-furniture"
+      },
+      {
+        cat: "React",
+        title_ar: "React Single Page Application (SPA)",
+        title_en: "React Single Page Application (SPA)",
+        desc_ar: "تطبيق صفحة واحدة حديث باستخدام React Router وتصميم متجاوب.",
+        desc_en: "Modern responsive SPA built with React and React Router.",
+        tech: ["React", "React Router", "CSS3"],
+        live: "https://single-page-application-spa-using-react-3vht.onrender.com",
+        code: "https://github.com/layanbuirat/Single-Page-Application-SPA-using-React-Router"
+      },
+      {
+        cat: "React",
+        title_ar: "متجر مجوهرات — واجهة React",
+        title_en: "Jewelry E-Commerce UI (React)",
+        desc_ar: "واجهة متجر مجوهرات أنيقة ومتجاوبة مبنية بـ React.",
+        desc_en: "Elegant responsive jewelry storefront UI built with React.",
+        tech: ["React", "UI/UX", "Responsive"],
+        live: "https://layanbuirat.github.io/JewelleryShop/",
+        code: "https://github.com/layanbuirat/JewelleryShop"
+      },
+      {
+        cat: "React",
+        title_ar: "إدارة المنتجات مع API (React)",
+        title_en: "Product Management with API (React)",
+        desc_ar: "تطبيق لإدارة المنتجات وربطها مع API مباشر.",
+        desc_en: "Dynamic product management interface connected to REST APIs.",
+        tech: ["React", "REST API", "JS"],
+        live: "https://get-product-api-with-react.onrender.com",
+        code: "https://github.com/layanbuirat/get-product-API-with-React"
+      },
+      {
+        cat: "Full-Stack",
+        title_ar: "Routex — تخطيط يوم المندوب بالذكاء الاصطناعي",
+        title_en: "Routex — AI Daily Route & Workday Planner",
+        desc_ar: "يتيح للمندوب إدارة يومه بخطط ذكية عبر الذكاء الاصطناعي. تم تأهيله من ضمن المراكز الأولى من قبل جامعة بيرزيت بفعالية Impact Forward 2026.",
+        desc_en: "Helps reps manage their day with AI-generated plans. Qualified among top ranks at Birzeit University's Impact Forward 2026.",
+        tech: ["Laravel", "PHP", "MySQL", "AI Planning"]
       },
       {
         cat: "Full-Stack",
@@ -569,45 +608,6 @@
         desc_en: "CRUD operations, DTO pattern, EF Core, and role-based access control.",
         tech: ["ASP.NET Core", "C#", "EF Core"],
         code: "https://github.com/layanbuirat/DeptEmpManager-API"
-      },
-      {
-        cat: "React",
-        title_ar: "React Single Page Application (SPA)",
-        title_en: "React Single Page Application (SPA)",
-        desc_ar: "تطبيق صفحة واحدة حديث باستخدام React Router وتصميم متجاوب.",
-        desc_en: "Modern responsive SPA built with React and React Router.",
-        tech: ["React", "React Router", "CSS3"],
-        live: "https://single-page-application-spa-using-react-3vht.onrender.com",
-        code: "https://github.com/layanbuirat/Single-Page-Application-SPA-using-React-Router"
-      },
-      {
-        cat: "React",
-        title_ar: "متجر مجوهرات — واجهة React",
-        title_en: "Jewelry E-Commerce UI (React)",
-        desc_ar: "واجهة متجر مجوهرات أنيقة ومتجاوبة مبنية بـ React.",
-        desc_en: "Elegant responsive jewelry storefront UI built with React.",
-        tech: ["React", "UI/UX", "Responsive"],
-        live: "https://layanbuirat.github.io/JewelleryShop/",
-        code: "https://github.com/layanbuirat/JewelleryShop"
-      },
-      {
-        cat: "React",
-        title_ar: "إدارة المنتجات مع API (React)",
-        title_en: "Product Management with API (React)",
-        desc_ar: "تطبيق لإدارة المنتجات وربطها مع API مباشر.",
-        desc_en: "Dynamic product management interface connected to REST APIs.",
-        tech: ["React", "REST API", "JS"],
-        live: "https://get-product-api-with-react.onrender.com",
-        code: "https://github.com/layanbuirat/get-product-API-with-React"
-      },
-      {
-        cat: "AI & ML",
-        title_ar: "MealLense — مشروع التخرج (90/100)",
-        title_en: "MealLense – Graduation Project (90/100)",
-        desc_ar: "نظام للتعرف على الوجبات بالذكاء الاصطناعي (61,906 صورة بدقة 93.4%) مع تطبيق وموقع ولوحة تحكم ثنائية اللغة.",
-        desc_en: "AI meal recognition ecosystem trained on 61,906 images (93.4% precision) with Firestore and bilingual dashboard.",
-        tech: ["Azure AI", "Flutter", "Firebase", "Web"],
-        code: "https://github.com/layanbuirat/MealLense-Graduation-Project"
       },
       {
         cat: "AI & ML",
@@ -765,7 +765,9 @@
 
     function renderProjects() {
       const t = i18n[currentLang];
-      const list = currentFilter === 'All' ? projects : projects.filter(p => p.cat === currentFilter);
+      const list = (currentFilter === 'All' ? projects : projects.filter(p => p.cat === currentFilter))
+        .slice()
+        .sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0));
       document.getElementById('projectsGrid').innerHTML = list.map(p => `
         <article class="proj-card">
           <div>
